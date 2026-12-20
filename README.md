@@ -1,27 +1,46 @@
 # U-NEXT for Fushi
 
-Experimental Aniyomi-compatible video extension project for Fushi.
+Research and implementation workspace for a U-NEXT source that can integrate with Fushi's existing online-video extension system.
 
-## Status
+## Current status
 
-This repository is being initialized. Playback integration is **not yet implemented**.
+- Repository initialized; technical feasibility is being evaluated.
+- Fushi online video sources use the Mihon/ Ani yomi extension runtime (Aniyomi APK extensions), not a standalone Flutter plugin API.
+- Fushi supports Android, Windows and macOS for this extension path; iOS and Linux do not host it.
+- No U-NEXT playback implementation or working APK is available yet.
 
-The project will only implement capabilities that U-NEXT explicitly permits for third-party clients. A paid U-NEXT subscription alone does not grant permission to extract protected streams or bypass platform controls.
+## Intended integration
 
-## Integration boundary
+The target, if U-NEXT permits it, is:
 
-- Allowed direction: public/partner-authorized catalog and metadata access, and an officially documented playback handoff or licensed integration.
-- Not allowed: DRM/Widevine circumvention, extracting private session or playback tokens, spoofing the official app, bypassing regional/device restrictions, or redistributing protected media.
-- If U-NEXT requires its official app for playback and offers no authorized third-party playback interface, this extension will provide only permitted discovery/metadata and link users to the official app/site.
+1. A Fushi-compatible Aniyomi video-source extension.
+2. Catalog/search/detail functionality using documented and permitted interfaces.
+3. Playback handed to Fushi's existing video player only when U-NEXT provides an authorized third-party playback route and the required DRM/license integration.
 
-## Planned work
+## Compliance boundary
 
-1. Confirm the current Fushi/An yomi extension API and supported video-source interfaces.
-2. Identify U-NEXT's published third-party/partner integration terms and technical documentation.
-3. Implement only documented, permitted functionality.
-4. Add automated build and release workflows after the source compiles against the supported API.
-5. Document limitations and test steps.
+A U-NEXT subscription does not by itself authorize third-party extraction or playback of protected streams.
 
-## Build
+This project will not:
+- bypass Widevine or other DRM;
+- extract, replay, or share private session/playback tokens;
+- impersonate the official U-NEXT app or defeat device / regional restrictions;
+- decrypt, download, or redistribute protected content outside U-NEXT's authorized flow.
 
-Build instructions will be added once the extension module and its compatible upstream API version are established.
+If U-NEXT only authorizes playback in its official app and does not offer a partner integration for third-party players, this project will stop at permitted catalog metadata and/or an official-app handoff. It will not claim that Fushi can play protected U-NEXT video internally.
+
+## Next gates
+
+1. Verify current Fushi extension ABI and build conventions against upstream.
+2. Locate U-NEXT's official partner/API/DRM integration documentation or obtain written confirmation from U-NEXT.
+3. Implement only the documented surface.
+4. Add CI builds and releases after the extension compiles and passes tests.
+
+## Upstream references
+
+- [Fushi](https://github.com/hajisensai/Fushi)
+- [Fushi online-source architecture](https://github.com/hajisensai/Fushi/blob/develop/docs/agent/online-sources.md)
+- [Fushi video-extension design](https://github.com/hajisensai/Fushi/blob/develop/docs/specs/2026-09-19-video-extension-design.md)
+- [Aniyomi](https://github.com/aniyomiorg/aniyomi)
+
+Build instructions will be added after the compatible upstream extension API revision is pinned.
