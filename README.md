@@ -5,7 +5,7 @@ Research and implementation workspace for a U-NEXT source that can integrate wit
 ## Current status
 
 - Repository initialized; technical feasibility is being evaluated.
-- Fushi online video sources use the Mihon/ Ani yomi extension runtime (Aniyomi APK extensions), not a standalone Flutter plugin API.
+- Fushi online video sources use the Mihon / Aniyomi extension runtime (Aniyomi APK extensions), not a standalone Flutter plugin API.
 - Fushi supports Android, Windows and macOS for this extension path; iOS and Linux do not host it.
 - No U-NEXT playback implementation or working APK is available yet.
 
